@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Canvas Animation</title>
+</head>
+<body>
+    <canvas id="c" height="690px" width="1510px" style="border: 5px solid black; background-image: url('https://cdn.mos.cms.futurecdn.net/R3N5x2WQgq2KiLUSQni2Gn.jpg');">
+
+    </canvas>
+
+    <img src="https://cdn.pixabay.com/animation/2022/07/31/06/27/06-27-17-124_512.gif" id="i" style="position:absolute; top:345px; left: 0px; width: 100px; height: 100px; transform: rotate(90deg);">
+    
+    <script>
+        
+        var canva=document.getElementById("c");
+        var c=canva.getContext("2d");
+        var rocket=document.getElementById("i");
+        var astro=new Image();
+        astro.src="Astronaut.png";
+        var sun=new Image();
+        sun.src="Sun.png";
+       
+        var angle=0;   
+        var step=0;
+        function moveRocket(){
+            rocket.style.left=step+"px";
+            step+=3;
+
+            if(step>=1410){
+                step=0;
+
+            }
+            rotateastro();
+            
+            
+        }
+
+
+
+        function rotateastro(){
+            c.save();
+            c.translate(225,560);
+            c.rotate(angle);
+            c.clearRect(-25, -25, 100, 100);
+            c.drawImage(astro, -25, -25, 50, 50);
+            c.restore();
+            angle+=0.05;
+        }
+
+      
+
+
+
+        
+        astro.onload=function(){
+            rotateastro();
+            setInterval(moveRocket, 20);
+            c.drawImage(sun, 1400, -15, 150, 150);
+
+
+        }
+
+        
+    </script>
+</body>
+</html>
